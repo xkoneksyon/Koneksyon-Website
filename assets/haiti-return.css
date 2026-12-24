@@ -1,0 +1,7 @@
+/* Used with site.css on the two payment return pages. */
+.return-page{min-height:100vh;min-height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;padding:32px 24px;text-align:center}
+.return-page img{width:168px;height:auto}
+.return-page h1{font-size:clamp(28px,6vw,40px);font-weight:600;line-height:1.12;letter-spacing:-.045em;max-width:15em;text-wrap:balance}
+.return-page p{font-size:17px;line-height:1.6;max-width:32em}
+.return-page .button{min-height:52px;min-width:min(300px,100%);font-size:16px;margin-top:8px}
+.return-page .muted{font-size:14px}
