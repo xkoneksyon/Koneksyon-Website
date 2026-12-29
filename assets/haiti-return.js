@@ -1,16 +1,7 @@
 "use strict";
 // EziPay sends members here after payment. This page never says that a payment
-// succeeded: only the app or the checkout page, after asking the server, can say that.
+// succeeded: only the app, after asking the server, can say that.
 (() => {
-  // Paid from the website, in this same browser: go back to the website page, which asks the server.
-  // The app opens a private browser, so it never has this note.
-  const ref = new URLSearchParams(location.search).get("transaction_id") || "";
-  let web = false;
-  try { web = !!localStorage.getItem("kx_order") && Date.now() - Number(localStorage.getItem("kx_order_at")) < 6 * 3600e3; } catch { /* private mode */ }
-  if (web) {
-    location.replace("/haiti-checkout/?return=" + document.body.dataset.result + (/^[A-Za-z0-9_-]{1,100}$/.test(ref) ? "&transaction_id=" + ref : ""));
-    return;
-  }
   const T = {
     en: ["Go back to the Koneksyon app", "We are checking your payment. The app will show you the result.", "You left the payment page. If you did not pay, nothing was charged.", "Open Koneksyon", "If the button does not work, open the Koneksyon app yourself."],
     fr: ["Retournez dans l\u2019application Koneksyon", "Nous vérifions votre paiement. L\u2019application vous montrera le résultat.", "Vous avez quitté la page de paiement. Si vous n\u2019avez pas payé, rien n\u2019a été débité.", "Ouvrir Koneksyon", "Si le bouton ne fonctionne pas, ouvrez vous-même l\u2019application Koneksyon."],
